@@ -41,7 +41,7 @@ Commit and push. That's it — IDs resolve automatically on the next run.
 **Adding an artist won't spam you with their old music.** A newly-added artist
 is baselined silently (their existing catalogue is recorded, not announced), and
 you're only alerted to releases that appear *after* you add them — tracked in
-`baselined.json`.
+`baselined.json`. The same goes for an artist you remove and later add back.
 
 **Name mix-ups are skipped.** Apple sometimes lists a different artist who shares
 the name on your artist's page (a "feat. Meduza" rap single turned up on

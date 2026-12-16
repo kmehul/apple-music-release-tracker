@@ -323,6 +323,12 @@ def main():
         baselined.add(aid)
         time.sleep(1)
 
+    # Forget artists that are no longer in artists.txt, so one added back later is
+    # baselined silently again instead of emailing what came out while it was off
+    # the list. A listed artist whose lookup failed this run is kept.
+    listed_ids = {str(ids_cache[n]["artistId"]) for n in artists if ids_cache.get(n)}
+    baselined &= listed_ids
+
     save_json(IDS_FILE, ids_cache)
     save_json(SEEN_FILE, seen)
     save_json(BASELINED_FILE, sorted(baselined))
